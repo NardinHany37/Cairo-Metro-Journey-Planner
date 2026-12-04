@@ -19,13 +19,13 @@ for line,node in lines.items():
             stations[i].is_interchange = True if len(stations[i].lines) > 1 else False
 
 stations_list = list(stations.keys())
+
 # for hashtable
-hash_obj=Hashtable()
-for i in stations_list:
-    hash_obj.add(i)
+hash_obj = Hashtable()
+
+for station_obj in stations.values():
+    hash_obj.add(station_obj)
 hash_obj.display()
-print(hash_obj.search("Cairo University"))
-#for binary search tree
 bst=BST()
 for i in stations_list:
     bst.insert(i)
