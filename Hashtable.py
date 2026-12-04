@@ -1,7 +1,8 @@
-class Hashtable:
     # using a prime number for the size of the hash table to reduce collisions
     # use it for searching and adding stations to the hash table easly
     #time complexity is O(1) for average case and O(n) for worst case
+
+class Hashtable:
 
     def __init__(self):
         self.size = 199
@@ -9,39 +10,67 @@ class Hashtable:
 
     def hash_function(self, station_name):
         hash_value = 0
+
         for char in station_name.lower():
             hash_value = (hash_value * 31 + ord(char)) % self.size
+
         return hash_value
-    
-## Quadritc Secondary Probing          
-    def add(self, name):
-        index = self.hash_function(name)
+
+    # Quadratic Probing
+    def add(self, station):
+        index = self.hash_function(station.name)
+
         for i in range(self.size):
             new_index = (index + i**2) % self.size
 
             if self.array[new_index] is None:
-                self.array[new_index] = name
+                self.array[new_index] = station
                 return new_index
 
-            if self.array[new_index] == name:
+            if self.array[new_index].name.lower() == station.name.lower():
                 return new_index
-        return -1 
-    
-## linear Probing after (((adding))) all stations to reduce collisions        
+
+        return -1
+
+    # Display all stations
     def display(self):
-        for index, name in enumerate(self.array):
-            if name is not None:
-                print(index,"==", name)
+        print("-" * 85)
+        print(f"{'Index':<10} {'Station Name':<25} {'Lines':<30} {'Interchange'}")
+        print("-" * 85)
 
-## Quadritc Secondary Probing to reduce collisions and clustering
+        for index, station in enumerate(self.array):
+            if station is not None:
+                lines = ", ".join(station.lines)
+
+                print(
+                    f"{index:<10} "
+                    f"{station.name:<25} "
+                    f"{lines:<30} "
+                    f"{station.is_interchange}"
+                )
+
+        print("-" * 85)
+
+    # Search using Quadratic Probing
     def search(self, station_name):
         index = self.hash_function(station_name)
+
         for i in range(self.size):
             new_index = (index + i**2) % self.size
-            if self.array[new_index] is None:
+
+            station = self.array[new_index]
+
+            if station is None:
                 return None
-            if self.array[new_index] == station_name:
-                print(new_index, "==", station_name)
-                return new_index
+
+            if station.name.lower() == station_name.lower():
+                print("-" * 50)
+                print("Index:", new_index)
+                print("Station:", station.name)
+                print("Lines:", ", ".join(station.lines))
+                print("Interchange:", station.is_interchange)
+                print("-" * 50)
+
+                return station
 
         return None
